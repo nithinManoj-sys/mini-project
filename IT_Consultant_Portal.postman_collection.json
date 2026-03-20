@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "IT Consultant Portal API",
+    "description": "Complete API collection for IT Consultant Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "TOKEN",
+      "value": ""
+    },
+    {
+      "key": "USER_ID",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Consultant",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"consultant@demo.com\",\n  \"password\": \"demo1234\",\n  \"role\": \"user\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Company",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"company@demo.com\",\n  \"password\": \"demo1234\",\n  \"role\": \"company\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('TOKEN', res.token); pm.collectionVariables.set('USER_ID', res.user.id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"consultant@demo.com\",\n  \"password\": \"demo1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/profile/",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Create / Update Profile",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/profile/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"+1 555 123 4567\",\n  \"domain\": \"Full Stack Development\",\n  \"experience\": 5,\n  \"location\": \"New York, USA\",\n  \"skills\": [\"React\", \"Node.js\", \"Python\", \"MongoDB\", \"AWS\"],\n  \"educations\": [\n    {\n      \"degree\": \"B.Tech Computer Science\",\n      \"institution\": \"MIT\",\n      \"year\": \"2018\",\n      \"grade\": \"3.9/4.0\"\n    }\n  ],\n  \"projects\": [\n    {\n      \"title\": \"E-Commerce Platform\",\n      \"description\": \"Built a full-stack e-commerce app with React & Node\",\n      \"tech\": \"React, Node.js, MongoDB\",\n      \"link\": \"https://github.com/alice/ecommerce\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Profile By User ID",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/profile/{{USER_ID}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Company",
+      "item": [
+        {
+          "name": "Get My Company",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/company/",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Create / Update Company",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/company/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"TechCorp Solutions\",\n  \"email\": \"hr@techcorp.com\",\n  \"contact\": \"+1 800 555 0100\",\n  \"domain\": \"FinTech\",\n  \"experience\": \"3-5 years\",\n  \"location\": \"San Francisco, CA\",\n  \"company_type\": \"Startup\",\n  \"founded_year\": \"2015\",\n  \"skills\": [\"React\", \"Python\", \"AWS\", \"Docker\", \"Kubernetes\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidates",
+      "item": [
+        {
+          "name": "Search Candidates",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{BASE_URL}}/candidates/search?skills=React&domain=Full Stack&location=New York&experience=2",
+              "query": [
+                {
+                  "key": "skills",
+                  "value": "React"
+                },
+                {
+                  "key": "domain",
+                  "value": "Full Stack"
+                },
+                {
+                  "key": "location",
+                  "value": "New York"
+                },
+                {
+                  "key": "experience",
+                  "value": "2"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Candidate Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/candidates/{{USER_ID}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interviews",
+      "item": [
+        {
+          "name": "Submit Interview Response",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/interviews/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{USER_ID}}\",\n  \"interview_status\": \"selected\",\n  \"interview_date\": \"2026-04-15\",\n  \"interview_time\": \"10:30\",\n  \"interview_mode\": \"Online\",\n  \"location\": \"Remote\",\n  \"domain\": \"Full Stack\",\n  \"round_1_aptitude\": 85,\n  \"round_2_technical\": 90,\n  \"round_3_coding\": 88,\n  \"round_4_managerial\": 82,\n  \"round_5_hr\": 95,\n  \"interview_points\": 440,\n  \"notes\": \"Excellent candidate with strong React and Node.js skills.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Interviews",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/interviews/",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update Interview",
+          "request": {
+            "method": "PUT",
+            "url": "{{BASE_URL}}/interviews/INTERVIEW_ID_HERE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interview_status\": \"selected\",\n  \"round_5_hr\": 98\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Interview",
+          "request": {
+            "method": "DELETE",
+            "url": "{{BASE_URL}}/interviews/INTERVIEW_ID_HERE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Offer Letters",
+      "item": [
+        {
+          "name": "Send Offer Letter",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/offers/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{USER_ID}}\",\n  \"position\": \"Senior Full Stack Developer\",\n  \"salary\": \"$130,000 / year\",\n  \"start_date\": \"2026-05-01\",\n  \"location\": \"Remote\",\n  \"employment_type\": \"Full-time\",\n  \"benefits\": \"Health Insurance, 401k, 25 days PTO, Stock Options\",\n  \"message\": \"We are thrilled to have you join our team. Your skills and experience are a perfect match.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Offers",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/offers/",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Offer Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/offers/OFFER_ID_HERE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stats & Analytics",
+      "item": [
+        {
+          "name": "Get My Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/stats/",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
